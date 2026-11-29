@@ -163,22 +163,15 @@ video.preload = "auto";
 const videoTex = new THREE.VideoTexture(video);
 videoTex.colorSpace = THREE.SRGBColorSpace;
 const mediaPlane = new THREE.Mesh(
-  new THREE.PlaneGeometry(7.2, 4.05),
+  new THREE.PlaneGeometry(8.4, 4.7),
   new THREE.MeshBasicMaterial({
     map: videoTex,
     transparent: true,
-    opacity: 0.18,
+    opacity: 0.14,
   })
 );
-mediaPlane.position.set(0, 0.2, -6.5);
+mediaPlane.position.set(0, 0.15, -7.2);
 scene.add(mediaPlane);
-
-const mediaFrame = new THREE.LineSegments(
-  new THREE.EdgesGeometry(new THREE.PlaneGeometry(7.35, 4.2)),
-  new THREE.LineBasicMaterial({ color: lime, transparent: true, opacity: 0.35 })
-);
-mediaFrame.position.copy(mediaPlane.position);
-scene.add(mediaFrame);
 
 /* Scroll state driving the scene */
 const state = {
@@ -191,7 +184,7 @@ const state = {
   rootRotX: 0,
   coreScale: 1,
   ringSpeed: 1,
-  mediaOpacity: 0.18,
+  mediaOpacity: 0.14,
   particleSpin: 1,
 };
 
@@ -233,7 +226,6 @@ function render() {
   root.rotation.x = state.rootRotX + my * 0.06 * damp;
 
   mediaPlane.material.opacity = state.mediaOpacity;
-  mediaFrame.material.opacity = state.mediaOpacity * 1.4;
 
   camera.position.x = THREE.MathUtils.lerp(camera.position.x, state.camX + mx * 0.25, 0.08);
   camera.position.y = THREE.MathUtils.lerp(camera.position.y, state.camY + my * -0.15, 0.08);

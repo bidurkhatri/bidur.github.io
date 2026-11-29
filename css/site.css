@@ -333,11 +333,11 @@ img {
 .hero__title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.6rem, 13vw, 9.5rem);
-  line-height: 0.86;
+  font-size: clamp(3.2rem, 11vw, 7.2rem);
+  line-height: 0.9;
   letter-spacing: -0.05em;
   text-transform: uppercase;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .hero__title em {
