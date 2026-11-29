@@ -1,0 +1,122 @@
+/* Polish layer on top of the existing Webflow theme — keep motion/layout, raise finish */
+
+:root {
+  --polish-ink: #050505;
+  --polish-lime: #b2db31;
+  --polish-muted: rgba(255, 255, 255, 0.72);
+}
+
+body.body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Stronger brand presence in the marquee name */
+.info-section .main-heading {
+  letter-spacing: -0.02em;
+}
+
+/* Make long-form copy breathe without fighting Webflow type */
+.main-heading.description {
+  max-width: 46rem;
+  line-height: 1.25;
+}
+
+.main-paragraph._50 {
+  max-width: 42rem;
+  line-height: 1.55;
+  color: var(--polish-muted);
+}
+
+.main-paragraph._50 strong,
+.main-paragraph._50 .bold-text-2,
+.main-paragraph._50 .bold-text-3,
+.main-paragraph._50 .bold-text-4,
+.main-paragraph._50 .bold-text-5,
+.main-paragraph._50 .bold-text-6,
+.main-paragraph._50 .bold-text-7,
+.main-paragraph._50 .bold-text-8,
+.main-paragraph._50 .bold-text-18,
+.main-paragraph._50 .bold-text-22,
+.main-paragraph._50 .bold-text-23 {
+  color: #fff;
+}
+
+.main-paragraph._40.no-margin {
+  max-width: 48rem;
+  line-height: 1.45;
+}
+
+/* Accordion answers: cleaner scanning */
+.description,
+.description.orange {
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.client-heading {
+  letter-spacing: -0.01em;
+}
+
+/* About paragraph: less emoji-era density */
+.about-section .main-paragraph._50.absolute {
+  max-width: 34rem;
+  line-height: 1.5;
+}
+
+.paragraph-3 {
+  max-width: 40rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* Contact statement stays bold, but a bit cleaner */
+.main-heading.description.outline {
+  letter-spacing: -0.02em;
+}
+
+/* Media: keep full-bleed energy, avoid muddy overlays */
+.background-video video,
+.video-background video,
+.background-video-what video {
+  filter: contrast(1.05) saturate(1.05);
+}
+
+/* Logo mark stays crisp on dark frames */
+.logo-image {
+  filter: drop-shadow(0 0 12px rgba(178, 219, 49, 0.18));
+}
+
+/* Social strip: keep existing logos, tighten feel */
+.link-4 {
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.link-4:hover {
+  color: var(--polish-lime);
+}
+
+/* Soften Webflow form chrome slightly */
+.text-field.w-input {
+  letter-spacing: 0.01em;
+}
+
+.submit-button.w-button {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* Mobile readability on dense skill/accordion copy */
+@media screen and (max-width: 767px) {
+  .main-heading.description {
+    font-size: clamp(1.6rem, 7vw, 2.4rem);
+  }
+
+  .main-paragraph._50,
+  .main-paragraph._40.no-margin,
+  .description,
+  .description.orange {
+    font-size: 0.98rem;
+  }
+}
